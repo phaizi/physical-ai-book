@@ -1,55 +1,92 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: N/A (initial creation) → 1.0.0
+Modified principles: N/A (initial creation)
+Added sections: All sections (initial creation)
+Removed sections: N/A
+Templates requiring updates:
+- ✅ .specify/templates/plan-template.md - needs alignment
+- ✅ .specify/templates/spec-template.md - needs alignment
+- ✅ .specify/templates/tasks-template.md - needs alignment
+- ⚠ .specify/templates/commands/*.md - review for outdated references
+- ⚠ README.md - review for constitution references
+Follow-up TODOs: None
+-->
+# Physical AI & Humanoid Robotics Course and Website Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Readability
+All content and code must be clear, concise, and accessible. Use simple language, logical structure, and visual aids to avoid overwhelming users. For code, follow PEP 8 (Python) or equivalent standards, with meaningful variable names, comments, and modular functions.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Scalability
+Design for growth—book modules should allow easy additions (e.g., new chapters or updates); website code should handle increasing users, content, or features without major rewrites, using modular architectures like microservices or component-based frameworks.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Security
+Embed security by design. Protect user data (e.g., GDPR compliance), prevent vulnerabilities (e.g., SQL injection, XSS), and ensure ethical AI use in the chatbot (e.g., bias mitigation, transparent decision-making).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. UI/UX Best Practices
+Prioritize user-centered design. For the book, use intuitive navigation and interactive elements; for the website, ensure responsive layouts, accessibility (e.g., WCAG 2.2 compliance), fast load times, and seamless interactions. Focus on learner journeys: progressive learning, feedback loops, and personalization.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Ethics and Inclusivity
+Promote diverse perspectives in robotics/AI, address biases (e.g., in datasets or algorithms), ensure safety in examples (e.g., robot-human interactions), and make content accessible to underrepresented groups.
 
-### [PRINCIPLE_6_NAME]
+### VI. Sustainability
+Optimize for efficiency—minimize computational resources in code/examples, encourage eco-friendly hardware recommendations.
 
+### VII. Validation and Iteration
+Cross-verify facts with reliable sources; design for iterative updates based on user feedback.
 
-[PRINCIPLE__DESCRIPTION]
+## Principles for Writing the Book
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Content Structure and Pedagogy
+Organize as a modular curriculum with clear learning paths. Start with foundational concepts, build progressively to advanced topics, and end with practical applications. Include learning objectives, summaries, quizzes, and real-world case studies (e.g., Boston Dynamics' Atlas or Tesla Optimus) to reinforce embodied intelligence.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Engagement and Interactivity
+Incorporate hands-on exercises, code snippets (e.g., Python/ROS 2), diagrams (e.g., flowcharts for VLA pipelines), and glossaries. Use analogies (e.g., comparing ROS 2 to a nervous system) to make complex ideas relatable.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Technical Accuracy
+Base content on verified tools/technologies (e.g., ROS 2 Humble, NVIDIA Isaac Sim 2025 releases). Include warnings on limitations (e.g., sim-to-real gaps) and promote best practices like version control (Git) for projects.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Length and Depth
+Aim for 200-300 pages, balancing theory (20%), practice (60%), and assessments (20%). Use markdown for digital formats to enable easy rendering and updates.
+
+### Integration with Website
+Design book sections to link seamlessly to website features, such as chatbot queries for clarifications or interactive simulations.
+
+## Principles for Coding the Website
+
+### Architecture Overview
+Build a full-stack web application hosting the book as interactive pages. Use modern frameworks: Frontend (e.g., React.js for dynamic UI), Backend (e.g., Python/FastAPI for API handling), Database (e.g., Neon Serverless PostgreSQL for user data/scores). Deploy on scalable platforms (e.g., github pages, Vercel, railway) with CI/CD pipelines.
+
+### Frontend Principles
+Implement responsive design (e.g., using Tailwind CSS), dark/light modes, and intuitive navigation (e.g., sidebar for modules, search bar for topics). Ensure smooth transitions and progressive loading for large content like diagrams or code editors. Embed code playgrounds (e.g., via Monaco Editor) for ROS 2 snippets, and integrate visualizations (e.g., Three.js for robot simulations).
+
+### Backend Principles
+Use RESTful/GraphQL APIs for modular endpoints (e.g., /modules, /assessments). Implement caching (e.g., Redis) and load balancing for high traffic. Use HTTPS, JWT for authentication, input validation, and rate limiting.
+
+### Integrated Chatbot Principles
+Develop an AI-powered chatbot (e.g., using openai agents sdk) for Q&A, code debugging, or personalized guidance (e.g., "Explain bipedal locomotion"). It should reference book content dynamically. Make it conversational and context-aware (e.g., maintain session state). Follow UI/UX by placing it as a floating widget with natural language processing, fallback to human-like responses, and feedback mechanisms (e.g., thumbs up/down). Train on curated datasets to avoid hallucinations; include disclaimers on AI limitations; ensure privacy (no storing personal queries without consent).
+
+### Integration and Testing
+Ensure book content is rendered dynamically (e.g., via Markdown-to-HTML parsers). Use unit/integration tests (e.g., Jest, PyTest), accessibility audits, and performance benchmarks. Support offline access via PWAs if feasible.
+
+### Hardware/Deployment Alignment
+Link to course hardware requirements; provide cloud setup guides (e.g., AWS for simulations) with cost estimates.
+
+## Generation Guidelines
+
+### Output Format
+Produce artifacts in phases—first the book draft, then website code prototypes. Use version control for all code.
+
+### Tools and Standards
+Adhere to open-source where possible (e.g., MIT license). Validate against standards like OWASP for security, ISO 9241 for UX.
+
+### Metrics for Success
+Measure by user engagement (e.g., completion rates), code quality (e.g., via SonarQube), and feedback loops.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other practices and guidelines for the project. Amendments require thorough documentation, stakeholder approval (including AI authors and developers), and a detailed migration plan for existing content or code. All pull requests, code reviews, and content updates must verify compliance with these principles. Any added complexity must be justified in writing, demonstrating alignment with scalability and simplicity goals. For runtime development guidance, refer to the project's main README or associated guidance files.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-18 | **Last Amended**: 2025-12-18
