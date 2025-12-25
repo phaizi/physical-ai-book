@@ -1,0 +1,123 @@
+---
+sidebar_position: 2
+title: Module 1 - ROS 2 Fundamentals
+---
+
+# Module 1: ROS 2 Fundamentals
+
+## Introduction to Robot Operating System 2
+
+Robot Operating System 2 (ROS 2) is the next-generation robotics framework that provides libraries and tools to help software developers create robot applications. Unlike its predecessor, ROS 2 is designed for production environments with improved security, real-time capabilities, and better architecture.
+
+## Key Concepts
+
+### Nodes
+In ROS 2, computation is broken down into individual functional units called nodes. Each node is a process that performs a specific task and communicates with other nodes through messages.
+
+### Topics and Messages
+Nodes communicate with each other by passing messages. Messages are exchanged via a publish/subscribe paradigm using topics. A node can publish messages to a topic and/or subscribe to messages from a topic.
+
+### Services
+Services provide a request/reply communication pattern. A service client sends a request message and waits for a reply message from the service server.
+
+### Actions
+Actions are used for long-running tasks. They allow clients to send a goal, get feedback during execution, and receive a result when the task is complete.
+
+## Installation and Setup
+
+### System Requirements
+- Ubuntu 22.04 (Jammy) or Windows 10/11 or macOS 11+
+- At least 4GB RAM
+- Multi-core processor
+- Internet connection for package installation
+
+### Installation Steps
+1. Add the ROS 2 apt repository (Ubuntu) or follow platform-specific instructions
+2. Install ROS 2 packages using package manager
+3. Source the ROS 2 environment setup script
+4. Verify installation with basic commands
+
+## Creating Your First ROS 2 Package
+
+### Package Structure
+```
+my_robot_package/
+├── CMakeLists.txt
+├── package.xml
+├── src/
+├── include/
+├── launch/
+├── config/
+└── test/
+```
+
+### Creating a Simple Publisher
+```cpp
+#include "rclcpp/rclcpp.hpp"
+#include "std_msgs/msg/string.hpp"
+
+class MinimalPublisher : public rclcpp::Node
+{
+public:
+  MinimalPublisher()
+  : Node("minimal_publisher"), count_(0)
+  {
+    publisher_ = this->create_publisher<std_msgs::msg::String>("topic", 10);
+    timer_ = this->create_wall_timer(
+      500ms, std::bind(&MinimalPublisher::timer_callback, this));
+  }
+
+private:
+  void timer_callback()
+  {
+    auto message = std_msgs::msg::String();
+    message.data = "Hello, world! " + std::to_string(count_++);
+    RCLCPP_INFO(this->get_logger(), "Publishing: '%s'", message.data.c_str());
+    publisher_->publish(message);
+  }
+  rclcpp::TimerBase::SharedPtr timer_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_;
+  size_t count_;
+};
+```
+
+## Communication Patterns
+
+### Publisher-Subscriber Pattern
+The pub/sub pattern is ideal for continuous data streams like sensor data or status updates.
+
+### Client-Server Pattern
+Use services for request-response interactions like triggering a specific action or retrieving configuration.
+
+### Action Pattern
+Use actions for long-running tasks with feedback, such as navigation or manipulation.
+
+## ROS 2 Ecosystem
+
+### Common Packages
+- **rviz2**: 3D visualization tool for displaying robot state and sensor data
+- **rqt**: Graphical user interface tools for introspecting ROS 2 systems
+- **rosbag2**: Recording and playback of ROS 2 messages
+- **launch**: Process management and system orchestration
+
+### Build Systems
+ROS 2 supports both CMake and Ament for building packages. The build system handles dependencies and creates executables.
+
+## Best Practices
+
+1. **Modularity**: Keep nodes focused on a single responsibility
+2. **Naming**: Use consistent naming conventions for topics, services, and parameters
+3. **Logging**: Implement proper logging for debugging and monitoring
+4. **Parameters**: Use parameters for configuration that may change between deployments
+5. **Testing**: Write unit tests and integration tests for your nodes
+
+## Exercise
+
+Create a simple ROS 2 package that:
+1. Publishes messages to a topic every second
+2. Subscribes to the same topic and logs received messages
+3. Implements a service that returns the current message count
+
+## Summary
+
+ROS 2 provides a robust framework for developing robot applications. Understanding its core concepts of nodes, topics, services, and actions is fundamental to building complex robotic systems. The modular architecture encourages good software engineering practices and facilitates code reuse across different robot platforms.

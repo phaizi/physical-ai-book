@@ -1,0 +1,157 @@
+# API Contracts: Physical AI & Humanoid Robotics Book Website
+
+## Navigation API
+
+### Get Navigation Structure
+- **Endpoint**: `/api/navigation`
+- **Method**: GET
+- **Description**: Retrieve the navigation structure for the website
+- **Request**: No parameters
+- **Response**:
+```json
+{
+  "type": "object",
+  "properties": {
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "path": {"type": "string"},
+          "order": {"type": "number"}
+        },
+        "required": ["id", "title", "path", "order"]
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "description": {"type": "string"},
+          "order": {"type": "number"}
+        },
+        "required": ["id", "title", "order"]
+      }
+    }
+  }
+}
+```
+
+## Content API
+
+### Get Book Content
+- **Endpoint**: `/api/content/{module-id}`
+- **Method**: GET
+- **Description**: Retrieve content for a specific module
+- **Path Parameter**: `module-id` - the identifier for the module
+- **Response**:
+```json
+{
+  "type": "object",
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "content": {"type": "string"},
+    "subtopics": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "nextModuleId": {"type": "string"},
+    "prevModuleId": {"type": "string"}
+  },
+  "required": ["id", "title", "content"]
+}
+```
+
+### Get Home Page Data
+- **Endpoint**: `/api/home`
+- **Method**: GET
+- **Description**: Retrieve data for the home page
+- **Response**:
+```json
+{
+  "type": "object",
+  "properties": {
+    "hero": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string"},
+        "subtitle": {"type": "string"},
+        "description": {"type": "string"}
+      },
+      "required": ["title", "subtitle", "description"]
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "description": {"type": "string"},
+          "link": {"type": "string"}
+        },
+        "required": ["id", "title", "description", "link"]
+      }
+    }
+  }
+}
+```
+
+## Configuration API
+
+### Get Theme Configuration
+- **Endpoint**: `/api/config/theme`
+- **Method**: GET
+- **Description**: Retrieve theme configuration
+- **Response**:
+```json
+{
+  "type": "object",
+  "properties": {
+    "colors": {
+      "type": "object",
+      "properties": {
+        "primary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "secondary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+      },
+      "required": ["primary", "secondary"]
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "smoothScrolling": {"type": "boolean"},
+        "showBackToTop": {"type": "boolean"}
+      },
+      "required": ["smoothScrolling", "showBackToTop"]
+    }
+  }
+}
+```
+
+## Error Handling
+
+### Standard Error Response
+All API endpoints return error responses in the following format:
+```json
+{
+  "type": "object",
+  "properties": {
+    "error": {"type": "string"},
+    "message": {"type": "string"},
+    "code": {"type": "number"}
+  },
+  "required": ["error", "message", "code"]
+}
+```
+
+### HTTP Status Codes
+- 200: Success
+- 400: Bad Request (invalid parameters)
+- 404: Not Found (resource doesn't exist)
+- 500: Internal Server Error

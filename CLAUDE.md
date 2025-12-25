@@ -208,3 +208,10 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- TypeScript (v5.1+), Node.js (for build/runtime) + @docusaurus/core, @docusaurus/preset-classic, @docusaurus/module-type-aliases, @docusaurus/tsconfig, @docusaurus/types (001-physical-ai-book-website)
+- N/A (static site generation) (001-physical-ai-book-website)
+
+## Recent Changes
+- 001-physical-ai-book-website: Added TypeScript (v5.1+), Node.js (for build/runtime) + @docusaurus/core, @docusaurus/preset-classic, @docusaurus/module-type-aliases, @docusaurus/tsconfig, @docusaurus/types

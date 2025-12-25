@@ -1,0 +1,242 @@
+---
+sidebar_position: 7
+title: Hardware Requirements
+---
+
+# Hardware Requirements for Physical AI & Humanoid Robotics
+
+This document outlines the hardware requirements for implementing the concepts covered in this book, from basic development setups to advanced robotic platforms.
+
+## Development Environment
+
+### Minimum System Requirements
+For developing and simulating robotic systems:
+
+- **CPU**: Quad-core processor (Intel i5 or equivalent)
+- **RAM**: 8 GB minimum, 16 GB recommended
+- **Storage**: 50 GB free space for ROS 2 and simulation environments
+- **OS**: Ubuntu 22.04 LTS, Windows 10/11, or macOS 11+
+- **Graphics**: Integrated graphics sufficient for basic simulation
+
+### Recommended Development System
+For optimal performance and advanced simulations:
+
+- **CPU**: Hexa-core or more (Intel i7/AMD Ryzen 5000 series or better)
+- **RAM**: 32 GB or more
+- **GPU**: Dedicated graphics card (NVIDIA RTX series recommended for GPU-accelerated simulation)
+- **Storage**: SSD with 100+ GB free space
+- **Network**: Gigabit Ethernet for robot communication
+
+## Basic Robotic Platforms
+
+### Educational Robots
+For learning fundamental concepts:
+
+#### TurtleBot 3
+- **Processor**: Raspberry Pi 3 or 4
+- **Sensors**: LDS-10 LiDAR, IMU, camera (optional)
+- **Actuators**: 2 Dynamixel servos for differential drive
+- **Power**: 11.1V 1800mAh LiPo battery
+- **Connectivity**: WiFi for remote control
+
+#### Arduino-based Platforms
+- **Controller**: Arduino Mega or ESP32
+- **Sensors**: Ultrasonic, IR, encoders
+- **Actuators**: DC motors with motor driver
+- **Power**: 4 AA batteries or LiPo pack
+
+### Mid-Tier Platforms
+For intermediate development:
+
+#### ROSbot Series
+- **Processor**: Raspberry Pi 4 or NVIDIA Jetson Nano
+- **Sensors**: 360° LiDAR, RGB-D camera, IMU
+- **Actuators**: 4 wheel drive with encoders
+- **Connectivity**: WiFi, Bluetooth, Ethernet
+
+#### Custom Mobile Platforms
+- **Chassis**: Aluminum or plastic frame
+- **Controller**: Single-board computer (SBC)
+- **Sensors**: Camera, IMU, distance sensors
+- **Power**: 12V battery with voltage regulators
+
+## Advanced Robotic Platforms
+
+### Humanoid Robot Platforms
+
+#### NAO Robot
+- **Processor**: Intel Atom
+- **Sensors**: 2 cameras, 2 microphones, tactile sensors, sonar, inertial sensors
+- **Actuators**: 25 servo motors
+- **Connectivity**: WiFi, Ethernet
+- **OS**: NAOqi (based on Linux)
+
+#### Pepper Robot
+- **Processor**: Intel Atom + NVIDIA GPU
+- **Sensors**: 3D sensor, 2 cameras, microphones, touch sensors, sonar
+- **Actuators**: 20 motors for mobility and upper body
+- **Connectivity**: WiFi, 3G/4G
+
+#### Custom Humanoid Designs
+- **Processing**: High-performance SBC or embedded computer
+- **Sensors**: Multiple cameras, IMU, force/torque sensors, tactile sensors
+- **Actuators**: Servo motors, linear actuators, pneumatic/hydraulic systems
+- **Power**: High-capacity LiPo batteries with power management
+
+### Manipulation Platforms
+
+#### WidowX Series Arms
+- **Degrees of Freedom**: 5-7 DOF
+- **Actuators**: Dynamixel servos
+- **Gripper**: Adaptive gripper with force feedback
+- **Sensors**: Joint encoders, gripper force sensors
+
+#### Universal Robots (UR3, UR5, UR10)
+- **Payload**: 3-10 kg depending on model
+- **Reach**: 500-1300mm depending on model
+- **Actuators**: Servo motors with harmonic drives
+- **Sensors**: Joint torque sensors for force control
+
+## Sensor Requirements
+
+### Vision Systems
+- **RGB Cameras**: USB 3.0 or GigE for high-speed capture
+- **Depth Cameras**: Intel RealSense, Orbbec Astra, or stereo cameras
+- **Thermal Cameras**: For specialized applications
+- **Frame Grabbers**: For high-speed camera integration
+
+### Tactile Sensors
+- **Force/Torque Sensors**: ATI or Robotiq sensors
+- **Tactile Skins**: GelSight or similar technology
+- **Contact Sensors**: Simple touch switches for basic interaction
+
+### Environmental Sensors
+- **LiDAR**: 2D for navigation, 3D for mapping
+- **IMU**: Accelerometer, gyroscope, magnetometer
+- **GPS**: For outdoor applications
+- **Gas Sensors**: For environmental monitoring
+
+## Computing Hardware
+
+### Single-Board Computers
+- **Raspberry Pi 4**: Good for basic robotics
+- **NVIDIA Jetson Series**: AI acceleration for computer vision
+- **Intel NUC**: More powerful option for complex processing
+
+### Embedded Systems
+- **Microcontrollers**: Arduino, ESP32, STM32 for low-level control
+- **FPGAs**: For real-time control applications
+- **Real-time Systems**: For safety-critical applications
+
+## Actuator Systems
+
+### Servo Motors
+- **Dynamixel**: High-quality servos with integrated control
+- **Robotis**: Compatible with ROS control frameworks
+- **Lynxmotion**: Budget-friendly options
+
+### Motor Controllers
+- **DC Motor Drivers**: For basic differential drive robots
+- **Stepper Drivers**: For precise positioning
+- **Servo Controllers**: For multiple servo coordination
+
+## Power Systems
+
+### Batteries
+- **LiPo**: High power density, requires careful management
+- **LiFePO4**: Safer alternative with good performance
+- **SLA**: Lower cost, heavier option
+
+### Power Management
+- **Voltage Regulators**: For different system voltages
+- **Power Distribution**: Proper wiring and protection
+- **Battery Management**: Monitoring and safety circuits
+
+## Communication Hardware
+
+### Wireless
+- **WiFi Modules**: For remote control and data transmission
+- **Bluetooth**: For short-range communication
+- **Zigbee**: For mesh networking
+
+### Wired
+- **Ethernet**: For reliable, high-bandwidth communication
+- **CAN Bus**: For automotive/industrial applications
+- **RS485**: For multi-drop communication
+
+## Safety Equipment
+
+### Physical Safety
+- **Emergency Stop Buttons**: Immediate power cutoff
+- **Safety Scanners**: Light curtains for safe operation
+- **Collision Detection**: Force sensors to detect impacts
+
+### Electrical Safety
+- **Fuses and Circuit Breakers**: Overcurrent protection
+- **Ground Fault Protection**: For safety with power systems
+- **Enclosures**: Proper housing for electronics
+
+## Simulation Hardware
+
+### Haptic Devices
+- **Omega.x7**: For teleoperation and haptic feedback
+- **Phantom Omni**: For precise manipulation simulation
+
+### VR/AR Systems
+- **VR Headsets**: For immersive robot teleoperation
+- **AR Glasses**: For overlaying robot information
+
+## Cost Considerations
+
+### Budget Options (Under $1000)
+- Arduino-based platforms
+- Basic mobile robots
+- Educational kits
+
+### Mid-Range ($1000-$5000)
+- TurtleBot or similar platforms
+- Single robotic arms
+- Basic sensor packages
+
+### Advanced ($5000-$50000)
+- Humanoid robots
+- High-end manipulators
+- Complete sensor suites
+
+### Research Grade (>$50000)
+- Custom humanoid platforms
+- Multiple robot systems
+- Advanced perception systems
+
+## Integration Guidelines
+
+### Mechanical Integration
+- Proper mounting and vibration isolation
+- Cable management and strain relief
+- Thermal management for components
+
+### Electrical Integration
+- Proper grounding and power distribution
+- Signal integrity for sensors
+- EMI/RFI mitigation
+
+### Software Integration
+- Real-time operating systems
+- Communication protocols
+- Safety monitoring systems
+
+## Maintenance and Upgrades
+
+### Regular Maintenance
+- Calibration of sensors
+- Lubrication of mechanical parts
+- Battery health monitoring
+
+### Upgrade Paths
+- Processing power upgrades
+- Additional sensors
+- Enhanced actuators
+
+## Conclusion
+
+The hardware requirements for Physical AI and Humanoid Robotics vary significantly based on the application and complexity of the system. Starting with basic platforms and gradually upgrading allows for learning and development while managing costs. Safety should always be the primary consideration when designing and operating robotic systems.
